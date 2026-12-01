@@ -1,13 +1,27 @@
 import { Todo, TodoStatus } from './types';
 
 export function toggleAll(state: Todo[], completed: boolean): Todo[] {
-  throw new Error('toggleAll: not implemented');
+      return state.map(function(item) {
+      if (completed) {
+      return { ...item, status: TodoStatus.COMPLETED };
+    } else {
+      return { ...item, status: TodoStatus.PENDING };
+    }
+  })
+  
 }
 
 export function clearCompleted(state: Todo[]): Todo[] {
-  throw new Error('clearCompleted: not implemented');
+  return state.filter((item)=>item.status==TodoStatus.PENDING);
+  
 }
 
 export function countByStatus(state: Todo[], status: TodoStatus): number {
-  throw new Error('countByStatus: not implemented');
+  return state.reduce(function(accumulator, currentValue){
+
+    if(currentValue.status==status){return accumulator+1;}
+    return accumulator;
+
+  },0 )
+  
 }
